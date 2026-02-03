@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HR Panel</title>
+  <link rel="stylesheet" href="employeep.css" />
+</head>
+<body class="dashboard">
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container header-flex">
+      <div class="nav-left">
+        <a href="index.html" class="logo">Get Hired</a>
+        <nav class="main-nav">
+          <a href="index.html">Home</a>
+          <a href="job.html">Find Jobs</a>
+          <a href="dashboard1.html">Candidates</a>
+        </nav>
+      </div>
+      <div class="nav-right">
+        <a href="post.html" class="btn-accent">Post Job</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HR Panel Section -->
+  <section class="panel-section">
+    <div class="container">
+      <h2>HR Panel</h2>
+      <p class="panel-intro">Here you can view posted jobs and applications submitted by candidates.</p>
+
+      <!-- Posted Jobs -->
+      <h3>Posted Jobs</h3>
+      <div id="job-list" class="panel-cards"></div>
+
+      <!-- Applications -->
+      <h3>Applications</h3>
+      <div id="application-list" class="panel-cards"></div>
+    </div>
+  </section>
+
+  <script>
+    // Load jobs
+    let jobs = JSON.parse(localStorage.getItem("jobs")) || [];
+    const jobContainer = document.getElementById("job-list");
+
+    if (jobs.length === 0) {
+      jobContainer.innerHTML = "<p>No jobs posted yet.</p>";
+    } else {
+      jobContainer.innerHTML = `<div class="total-applications">Total Jobs: ${jobs.length}</div>`;
+      jobs.forEach((job, index) => {
+        jobContainer.innerHTML += `
+          <div class="panel-card">
+            <h3>${job.title}</h3>
+            <p><strong>Description:</strong> ${job.description}</p>
+            <p><strong>Skills:</strong> ${job.skills}</p>
+            <p><strong>Type:</strong> ${job.type}</p>
+            <p><strong>Experience:</strong> ${job.experience}</p>
+            <button class="btn-accent danger delete-job" data-index="${index}">Delete Job</button>
+          </div>
+        `;
+      });
+
+      document.querySelectorAll(".delete-job").forEach(btn => {
+        btn.addEventListener("click", e => {
+          const index = e.target.dataset.index;
+          jobs.splice(index, 1);
+          localStorage.setItem("jobs", JSON.stringify(jobs));
+          location.reload(); // refresh panel
+        });
+      });
+    }
+
+    // Load applications
+    let applications = JSON.parse(localStorage.getItem("jobApplications")) || [];
+    const appContainer = document.getElementById("application-list");
+
+    if (applications.length === 0) {
+      appContainer.innerHTML = "<p>No applications yet.</p>";
+    } else {
+      appContainer.innerHTML = `<div class="total-applications">Total Applications: ${applications.length}</div>`;
+      applications.forEach((app, index) => {
+        appContainer.innerHTML += `
+          <div class="panel-card">
+            <h3>${app.jobTitle || "Application"}</h3>
+            <p><strong>Name:</strong> ${app.name}</p>
+            <p><strong>Email:</strong> ${app.email}</p>
+            <p><strong>Resume:</strong> <a href="${app.resume}" target="_blank">View</a></p>
+            <button class="btn-accent danger delete-app" data-index="${index}">Delete Application</button>
+          </div>
+        `;
+      });
+
+      document.querySelectorAll(".delete-app").forEach(btn => {
+        btn.addEventListener("click", e => {
+          const index = e.target.dataset.index;
+          applications.splice(index, 1);
+          localStorage.setItem("jobApplications", JSON.stringify(applications));
+          location.reload(); // refresh panel
+        });
+      });
+    }
+  </script>
+
+</body>
+</html>
+
+
+
+

@@ -1,0 +1,225 @@
+
+:root {
+  --primary: #1f3a56;   /* Dark blue */
+  --accent: #3498db;    /* Accent blue */
+  --white: #ffffff;
+  --light: #f4f7f6;
+  --text-dark: #1f2937;
+  --border: #e5e7eb;
+}
+
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Default body (for normal pages) */
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--light);
+  color: var(--text-dark);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Dashboard-specific body */
+body.dashboard {
+  background: var(--primary);   /* Dark blue background */
+  color: var(--white);
+}
+
+/* Headings white, body text dark */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--white);
+}
+p, a, li, span {
+  color: var(--text-dark);
+}
+
+/* Container */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* Header */
+.site-header {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 0;
+}
+
+/* Flex layout */
+.header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+}
+
+/* Left side: logo + nav */
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+.logo {
+  font-size: 2rem;
+  font-weight: bold;
+  color: var(--primary);
+  text-decoration: none;
+}
+.main-nav {
+  display: flex;
+  gap: 20px;
+}
+.main-nav a {
+  color: var(--text-dark);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 4px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+.main-nav a:hover {
+  color: var(--accent);
+}
+.main-nav a.active {
+  background: var(--accent);
+  color: var(--white);
+}
+
+/* Right side: buttons */
+.nav-right {
+  display: flex;
+  gap: 15px;
+}
+.btn-accent {
+  background: var(--accent);
+  color: var(--white);
+  padding: 8px 16px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 600;
+}
+.btn-outline {
+  border: 2px solid var(--accent);
+  color: var(--accent);
+  padding: 8px 16px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 600;
+}
+.btn-accent:hover,
+.btn-outline:hover {
+  background: #2176b5;
+  color: var(--white);
+  border-color: #2176b5;
+}
+
+/* Dashboard Section */
+.dashboard-section {
+  flex: 1;
+  padding: 60px 20px;
+}
+.dashboard-section h2 {
+  text-align: center;
+  color: var(--white);
+  margin-bottom: 40px;
+  font-size: 2.2rem;
+  font-weight: bold;
+}
+
+/* Options Grid */
+.dashboard-options {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+
+/* Dashboard Cards */
+.dashboard-card {
+  background: var(--white);
+  color: var(--text-dark);
+  border-radius: 12px;
+  padding: 30px;
+  width: 260px;
+  text-align: center;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.dashboard-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+}
+.dashboard-card h3 {
+  color: var(--primary);
+  margin-bottom: 15px;
+  font-size: 1.4rem;
+}
+.dashboard-card p {
+  color: var(--text-dark);
+  font-size: 0.95rem;
+  margin-bottom: 20px;
+}
+.dashboard-card .icon {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+/* Panel Section */
+.panel-section {
+  padding: 40px 20px;
+}
+.panel-intro {
+  margin-bottom: 20px;
+  font-size: 1rem;
+  color: var(--white);
+}
+.panel-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.panel-card {
+  background: var(--white);
+  color: var(--text-dark);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+.panel-card h3 {
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+.total-applications {
+  background: var(--accent);
+  color: var(--white);
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+
+/* Footer (sticky at bottom) */
+.site-footer {
+  background: var(--primary);
+  color: var(--white);
+  text-align: center;
+  padding: 15px 0;
+  font-size: 0.9rem;
+  margin-top: auto;   /* pushes footer down */
+}
+
+
+

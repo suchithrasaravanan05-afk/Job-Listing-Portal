@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GetHired | Job Portal</title>
+    <link rel="stylesheet" href="index.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <nav>
+        <div class="nav-left">
+            <div class="logo">GetHired</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="dashboard1.html">Jobs</a></li>
+            </ul>
+        </div>
+        <div class="nav-right">
+            <div class="profile-dropdown">
+                <div class="user-profile">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <div id="dropdownMenu" class="dropdown-content">
+                    <a href="profile.html"><i class="fas fa-user-graduate"></i> Candidate</a>
+                    <a href="profile1.html"><i class="fas fa-briefcase"></i> Employer</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section id="hero">
+        <div class="hero-content">
+            <h1>Find Job That Fits</h1>
+            <p>Thousands of opportunities and One platform, Choose the best.</p>
+            <div class="btn-group">
+                <button class="btn-main btn-exp" onclick="window.open('dashboard1.html')">I'm Candidate</button>
+              <a href="hr-panel.html"><button class="btn-main btn-fresher" >I'm Employer</button></a>
+            </div>
+        </div>
+    </section>
+
+
+    <main id="info-portal" class="info-container">
+
+        <section class="info-section">
+            <div class="info-image floating-anim reveal-left">
+                <img src="2.png"
+                    alt="Candidate">
+            </div>
+            <div class="info-content-wrapper">
+                <h2>For Candidates</h2>
+                <div class="cards-stack">
+                    <div class="info-card-item">
+                        <i class="fas fa-rocket"></i>
+                        <div class="card-details">
+                            <h4>Quick Apply</h4>
+                            <p class="expand-text">Apply to top tech firms with a single click using our integrated
+                                profile builder.</p>
+                        </div>
+                    </div>
+                    <div class="info-card-item">
+                        <i class="fas fa-bell"></i>
+                        <div class="card-details">
+                            <h4>Smart Alerts</h4>
+                            <p class="expand-text">Never miss an opening. Get real-time notifications tailored to your
+                                tech stack.</p>
+                        </div>
+                    </div>
+                    <div class="info-card-item">
+                        <i class="fas fa-chart-line"></i>
+                        <div class="card-details">
+                            <h4>Skill Insights</h4>
+                            <p class="expand-text">See how your profile ranks against others and get tips to improve
+                                your hiring chances.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="info-section reverse">
+            <div class="info-image floating-anim reveal-right">
+                <img src="1.png"
+                    alt="Employer">
+            </div>
+            <div class="info-content-wrapper">
+                <h2>For Employers</h2>
+                <div class="cards-stack">
+                    <div class="info-card-item">
+                        <i class="fas fa-users"></i>
+                        <div class="card-details">
+                            <h4>Talent Pool</h4>
+                            <p class="expand-text">Access thousands of pre-vetted engineering students and experienced
+                                developers.</p>
+                        </div>
+                    </div>
+                    <div class="info-card-item">
+                        <i class="fas fa-filter"></i>
+                        <div class="card-details">
+                            <h4>Smart Filters</h4>
+                            <p class="expand-text">Filter by specific frameworks, graduation year, or even coding
+                                challenge scores.</p>
+                        </div>
+                    </div>
+                    <div class="info-card-item">
+                        <i class="fas fa-handshake"></i>
+                        <div class="card-details">
+                            <h4>Direct Hire</h4>
+                            <p class="expand-text">Streamline your recruitment pipeline with our direct interview
+                                scheduling tools.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>GetHired</h4>
+                <p style="color: #bdc3c7; line-height: 1.6;">Connecting talent with opportunity since 2026.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Candidates</h4>
+                <ul>
+                    <li><a href="#">Get Job Alert</a></li>
+                    <li><a href="#">Career Advice</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 GetHired Job Portal. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script src="index.js"></script>
+</body>
+
+</html>
